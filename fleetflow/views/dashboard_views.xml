@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Command Center Dashboard -->
+    <record id="view_fleetflow_dashboard" model="ir.ui.view">
+        <field name="name">fleetflow.dashboard</field>
+        <field name="model">fleetflow.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Command Center" class="fleetflow-dashboard">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_refresh_dashboard" type="object" class="oe_stat_button" icon="fa-refresh">
+                        <field name="refresh_count" widget="statinfo" string="Refresh"/>
+                    </button>
+                </div>
+                <group>
+                    <group string="KPIs">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <h3>Active Fleet</h3>
+                                    <field name="active_fleet" widget="statinfo"/>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <h3>Maintenance Alerts</h3>
+                                    <field name="maintenance_alerts" widget="statinfo"/>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <h3>Utilization Rate</h3>
+                                    <field name="utilization_rate" widget="percentage"/>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="kpi-card">
+                                    <h3>Pending Cargo</h3>
+                                    <field name="pending_cargo" widget="statinfo"/>
+                                </div>
+                            </div>
+                        </div>
+                    </group>
+                </group>
+                <group>
+                    <field name="filter_vehicle_type" widget="many2many_tags"/>
+                    <field name="filter_status"/>
+                    <field name="filter_region"/>
+                </group>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_fleetflow_dashboard" model="ir.actions.act_window">
+        <field name="name">Command Center</field>
+        <field name="res_model">fleetflow.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

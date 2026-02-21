@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_fleetflow_trip" model="ir.actions.report">
+        <field name="name">Trip Report</field>
+        <field name="model">fleetflow.trip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fleetflow.trip_report_template</field>
+        <field name="report_file">fleetflow.trip_report</field>
+        <field name="print_report_name">'Trip Report - %s' % (object.name)</field>
+    </record>
+</odoo>

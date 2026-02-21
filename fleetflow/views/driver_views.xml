@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetflow_driver_tree" model="ir.ui.view">
+        <field name="name">fleetflow.driver.tree</field>
+        <field name="model">fleetflow.driver</field>
+        <field name="arch" type="xml">
+            <tree string="Drivers" decoration-success="license_valid==True" decoration-danger="license_valid==False">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="license_number"/>
+                <field name="license_category"/>
+                <field name="license_expiry_date"/>
+                <field name="license_valid" widget="boolean_toggle"/>
+                <field name="status" widget="badge" decoration-success="status=='on_duty'" decoration-info="status=='on_trip'" decoration-muted="status=='off_duty'" decoration-danger="status=='suspended'"/>
+                <field name="safety_score"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_fleetflow_driver_form" model="ir.ui.view">
+        <field name="name">fleetflow.driver.form</field>
+        <field name="model">fleetflow.driver</field>
+        <field name="arch" type="xml">
+            <form string="Driver">
+                <header>
+                    <button name="action_set_on_duty" string="Set On Duty" type="object" class="oe_highlight" attrs="{'invisible': [('status', '=', 'on_duty')]}"/>
+                    <button name="action_set_off_duty" string="Set Off Duty" type="object" attrs="{'invisible': [('status', '=', 'off_duty')]}"/>
+                    <button name="action_suspend" string="Suspend" type="object" attrs="{'invisible': [('status', '=', 'suspended')]}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="employee_id"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                        <group>
+                            <field name="license_number"/>
+                            <field name="license_category"/>
+                            <field name="license_expiry_date"/>
+                            <field name="license_valid" widget="boolean_toggle"/>
+                            <field name="status" widget="statusbar" statusbar_visible="off_duty,on_duty,on_trip"/>
+                            <field name="safety_score"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Trips">
+                            <field name="trip_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="vehicle_id"/>
+                                    <field name="state"/>
+                                    <field name="cargo_weight"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Performance">
+                            <group>
+                                <group>
+                                    <field name="total_trips"/>
+                                    <field name="completed_trips"/>
+                                    <field name="trip_completion_rate"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_fleetflow_driver_search" model="ir.ui.view">
+        <field name="name">fleetflow.driver.search</field>
+        <field name="model">fleetflow.driver</field>
+        <field name="arch" type="xml">
+            <search string="Search Drivers">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="license_number"/>
+                <filter string="On Duty" name="on_duty" domain="[('status', '=', 'on_duty')]"/>
+                <filter string="Off Duty" name="off_duty" domain="[('status', '=', 'off_duty')]"/>
+                <filter string="License Valid" name="license_valid" domain="[('license_valid', '=', True)]"/>
+                <filter string="License Expired" name="license_expired" domain="[('license_valid', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
+                    <filter string="License Category" name="group_license_category" context="{'group_by': 'license_category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <record id="action_fleetflow_driver" model="ir.actions.act_window">
+        <field name="name">Drivers</field>
+        <field name="res_model">fleetflow.driver</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_fleetflow_driver_search"/>
+    </record>
+</odoo>

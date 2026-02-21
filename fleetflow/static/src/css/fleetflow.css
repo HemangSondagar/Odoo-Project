@@ -1,0 +1,55 @@
+/* FleetFlow Custom Styles */
+
+.fleetflow-dashboard {
+    padding: 20px;
+}
+
+.kpi-card {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 10px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.kpi-card h3 {
+    margin: 0 0 10px 0;
+    color: #666;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.kpi-card .statinfo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-pill.available {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-pill.on-trip {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.status-pill.in-shop {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-pill.out-of-service {
+    background-color: #f8d7da;
+    color: #721c24;
+}

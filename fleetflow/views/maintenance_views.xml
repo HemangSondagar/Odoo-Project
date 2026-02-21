@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleetflow_maintenance_tree" model="ir.ui.view">
+        <field name="name">fleetflow.maintenance.tree</field>
+        <field name="model">fleetflow.maintenance</field>
+        <field name="arch" type="xml">
+            <tree string="Maintenance Logs">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="service_type"/>
+                <field name="service_date"/>
+                <field name="cost"/>
+                <field name="service_provider"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_fleetflow_maintenance_form" model="ir.ui.view">
+        <field name="name">fleetflow.maintenance.form</field>
+        <field name="model">fleetflow.maintenance</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Log">
+                <header>
+                    <button name="action_complete_service" string="Complete Service" type="object" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="vehicle_id"/>
+                            <field name="service_type"/>
+                            <field name="service_date"/>
+                            <field name="odometer_at_service"/>
+                        </group>
+                        <group>
+                            <field name="cost"/>
+                            <field name="service_provider"/>
+                            <field name="next_service_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Enter service description..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_fleetflow_maintenance_search" model="ir.ui.view">
+        <field name="name">fleetflow.maintenance.search</field>
+        <field name="model">fleetflow.maintenance</field>
+        <field name="arch" type="xml">
+            <search string="Search Maintenance">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <filter string="Preventive" name="preventive" domain="[('service_type', '=', 'preventive')]"/>
+                <filter string="Reactive" name="reactive" domain="[('service_type', '=', 'reactive')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Vehicle" name="group_vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter string="Service Type" name="group_service_type" context="{'group_by': 'service_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <record id="action_fleetflow_maintenance" model="ir.actions.act_window">
+        <field name="name">Maintenance Logs</field>
+        <field name="res_model">fleetflow.maintenance</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_fleetflow_maintenance_search"/>
+    </record>
+</odoo>

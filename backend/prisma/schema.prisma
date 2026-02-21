@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   // fleet_manager | dispatcher | safety_officer | financial_analyst
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Vehicle {
+  id              String   @id @default(cuid())
+  name            String
+  licensePlate    String   @unique
+  vehicleType     String   // truck | van | bike
+  maxLoadCapacity Float
+  odometer        Float    @default(0)
+  status          String   @default("available") // available | on_trip | in_shop | out_of_service
+  region          String?
+  acquisitionCost Float?
+  acquisitionDate DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  trips       Trip[]
+  maintenances Maintenance[]
+  expenses    Expense[]
+  fuelLogs    FuelLog[]
+}
+
+model Driver {
+  id               String   @id @default(cuid())
+  name             String
+  employeeId       String   @unique
+  email            String?
+  phone            String?
+  licenseNumber    String
+  licenseCategory  String   // truck | van | bike | all
+  licenseExpiryDate DateTime
+  status           String   @default("off_duty") // on_duty | off_duty | on_trip | suspended
+  safetyScore      Float    @default(100)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  trips Trip[]
+}
+
+model Trip {
+  id             String   @id @default(cuid())
+  vehicleId      String
+  driverId       String
+  cargoWeight    Float
+  origin         String
+  destination    String
+  state          String   @default("draft") // draft | dispatched | completed | cancelled
+  dispatchDate   DateTime?
+  completionDate DateTime?
+  startOdometer  Float?
+  endOdometer    Float?
+  revenue        Float?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  vehicle Vehicle  @relation(fields: [vehicleId], references: [id])
+  driver  Driver   @relation(fields: [driverId], references: [id])
+  expenses Expense[]
+  fuelLogs FuelLog[]
+}
+
+model Maintenance {
+  id               String   @id @default(cuid())
+  vehicleId        String
+  serviceType      String   // preventive | reactive | inspection | other
+  description      String
+  serviceDate      DateTime
+  cost             Float
+  serviceProvider  String?
+  nextServiceDate  DateTime?
+  odometerAtService Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  vehicleId   String
+  tripId      String?
+  expenseType String   // maintenance | repair | parts | tires | other
+  description String?
+  amount      Float
+  date        DateTime
+  vendor      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  trip    Trip?   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model FuelLog {
+  id          String   @id @default(cuid())
+  vehicleId   String
+  tripId      String?
+  liters      Float
+  cost        Float
+  date        DateTime
+  odometer    Float?
+  fuelStation String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  trip    Trip?   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
+model DriverPerformance {
+  id              String   @id @default(cuid())
+  driverId        String   @unique
+  safetyScore     Float    @default(100)
+  efficiencyScore Float    @default(100)
+  totalTrips      Int      @default(0)
+  tripsCompleted  Int      @default(0)
+  accidentsCount  Int      @default(0)
+  avgFuelEconomy  Float?
+  overtimesCount  Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  driver Driver @relation(fields: [driverId], references: [id])
+}
+model GPSLocation {
+  id        String   @id @default(cuid())
+  vehicleId String
+  tripId    String?
+  latitude  Float
+  longitude Float
+  speed     Float?
+  heading   Float?
+  timestamp DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@map("GPSLocation")
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // alert | info | warning | success
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  actionUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MaintenanceAlert {
+  id                String   @id @default(cuid())
+  vehicleId         String
+  alertType         String   // engine_oil | tire_check | inspection | battery | brakes | fuel_filter
+  severity          String   // low | medium | high | critical
+  predictedFailDate DateTime?
+  description       String?
+  resolved          Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model ExpenseBudget {
+  id        String   @id @default(cuid())
+  vehicleId String
+  month     String   // YYYY-MM format
+  budget    Float
+  spent     Float    @default(0)
+  category  String   // maintenance | fuel | repairs | tires | other
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
