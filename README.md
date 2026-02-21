@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FleetFlow – Fleet & Logistics Management
 
 FleetFlow is built with **React (frontend)** and **Node.js + Express (backend)**. No XML: all UI is HTML/CSS/JavaScript; backend is JavaScript (Node).
@@ -187,3 +188,7 @@ The seed script creates:
 - 3 maintenance logs
 - 3 expenses
 - 4 fuel logs
+=======
+# Odoo-Project
+This repository create for project submission
+>>>>>>> c199761f8243b5bda284127ef14654ce90da65cb
